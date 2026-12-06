@@ -1,7 +1,7 @@
 # RENCANA MOCKUP DAN PROTOTYPE
 ## Canonian Camera: Aplikasi Web Toko Kamera Digital Berbasis Digital Twin
 
-**Prototype Figma:** https://www.figma.com/design/mUCl9eXD84m7Z2AI8juom5
+**Prototype Figma:** https://www.figma.com/proto/mUCl9eXD84m7Z2AI8juom5/Canonian-Camera---Mockup---Prototype-Sprint-2?node-id=1-2&t=oM6Vd2g4L42uAujd-1)
 
 Cara melihat prototype: buka file di Figma, klik **Present** (ikon ▶), lalu pilih alur **Alur Pembeli** atau **Alur Admin**.
 
