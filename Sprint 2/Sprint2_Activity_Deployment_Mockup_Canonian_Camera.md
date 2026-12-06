@@ -163,7 +163,3 @@ Garis putus-putus menandakan komponen *future* (belum diimplementasikan pada tah
 **Alur navigasi pembeli:** Beranda → Login → Katalog → Detail (+ digital twin) → Keranjang → Checkout → Pembayaran → Konfirmasi → Riwayat.
 
 **Prioritas pembuatan mockup:** halaman 4 (Detail Produk + digital twin) lebih dulu karena belum ada di wireframe v2, lalu halaman 3, 6–8, dan 12.
-
-### Catatan terhadap Wireframe v2
-- Belum memuat viewer 3D dan panel simulasi digital twin.
-- Elemen flash sale, paket bundling, tukar tambah, kamera bekas, lensa/aksesoris, dan peta lokasi belum ada di Product Backlog. Hapus atau tandai sebagai pengembangan lanjutan.
