@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ec">
+  <title>Canonian Camera — Kamera untuk ceritamu</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body data-authenticated="{{ 'true' if authenticated else 'false' }}" data-csrf-token="{{ csrf_token }}" data-user-role="{{ user_role }}">
+  {% if not authenticated %}
+  <main class="auth-screen">
+    <section class="auth-story">
+      <a class="brand auth-brand" href="#"><span class="brand-mark">C</span><span>canon<span>ian</span><small>CAMERA STORE</small></span></a>
+      <div class="auth-story-copy">
+        <p class="eyebrow">TEMUKAN CERITA BARUMU</p>
+        <h1>Setiap momen<br>punya <em>ceritanya.</em></h1>
+        <p>Masuk atau buat akun untuk menjelajahi kamera, mencoba digital twin, dan menyiapkan pesananmu.</p>
+      </div>
+      <div class="auth-story-art" aria-hidden="true"><div class="auth-orbit"></div><div class="auth-camera"><div></div></div><span>LIHAT DUNIA DENGAN CARA BARU</span></div>
+      <small class="auth-disclaimer">Demo tugas perkuliahan · Tidak berafiliasi dengan Canon</small>
+    </section>
+    <section class="auth-form-wrap">
+      <div class="auth-card">
+        <p class="eyebrow">AKUN CANONIAN CAMERA</p>
+        <h2 id="auth-title">Selamat datang kembali</h2>
+        <p class="auth-subtitle">Masuk untuk melanjutkan perjalananmu.</p>
+        <div class="auth-tabs" role="tablist" aria-label="Masuk atau daftar">
+          <button type="button" class="auth-tab selected" data-auth-mode="login" role="tab" aria-selected="true">Masuk</button>
+          <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Daftar</button>
+        </div>
+        <p id="auth-message" class="auth-message hidden" role="alert"></p>
+        <form id="login-form" class="auth-form">
+          <label>Alamat email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="nama@email.com"></label>
+          <label>Kata sandi<input name="password" type="password" required maxlength="128" autocomplete="current-password" placeholder="Masukkan kata sandi"></label>
+          <button class="button button-orange" type="submit">Masuk ke akun <span>→</span></button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <label>Nama lengkap<input name="name" type="text" required minlength="2" maxlength="80" autocomplete="name" placeholder="Nama lengkap"></label>
+          <label>Alamat email<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="nama@email.com"></label>
+          <label>Kata sandi<input name="password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Minimal 8 karakter"></label>
+          <label>Ulangi kata sandi<input name="password_confirmation" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Ketik ulang kata sandi"></label>
+          <button class="button button-orange" type="submit">Buat akun <span>→</span></button>
+        </form>
+        <p class="auth-privacy">Akun demo lokal. Kata sandi disimpan sebagai hash dan tidak pernah ditampilkan kembali.</p>
+      </div>
+    </section>
+  </main>
+  {% else %}
+  <div id="shop-app">
+  <header class="topbar">
+    <a class="brand" href="#" data-view="catalog" aria-label="Canonian Camera beranda">
+      <span class="brand-mark" aria-hidden="true">C</span>
+      <span>canon<span>ian</span><small>CAMERA STORE</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#katalog" data-view="catalog" class="nav-link active">Katalog</a>
+      <button class="nav-link" data-view="compare">Perbandingan</button>
+      {% if user_role in ['owner', 'admin'] %}
+      <button class="nav-link" data-view="admin">Dashboard</button>
+      {% endif %}
+      <button class="nav-link" data-action="notifications" aria-label="Buka notifikasi">
+        Notifikasi <span id="notification-count" class="count-badge hidden">0</span>
+      </button>
+    </nav>
+    <span class="account-name">Halo, {{ user_name }}</span>
+    <button class="cart-button" data-action="cart">
+      Keranjang <span id="cart-count" class="cart-count">0</span>
+    </button>
+    <button class="logout-button" data-action="logout">Keluar</button>
+  </header>
+
+  <main>
+    <section id="catalog-view" class="page-view">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">TEMUKAN CERITA BARUMU</p>
+          <h1>Kamera yang pas,<br><em>cerita yang lepas.</em></h1>
+          <p class="hero-description">Kenali tiap detail, putar kamera digital secara virtual, lalu pilih teman terbaik untuk setiap momen.</p>
+          <a class="button button-dark" href="#katalog">Jelajahi kamera <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-sun"></div><div class="hero-camera">
+            <div class="hero-lens"><span></span></div><i></i>
+          </div>
+          <span class="hero-label">KISAH DI BALIK LENSA</span>
+        </div>
+        <div class="hero-index"><span>01</span> — 03</div>
+      </section>
+
+      <section class="catalog-section" id="katalog">
+        <div class="section-heading">
+          <div><p class="eyebrow">PILIHAN KAMI</p><h2>Jelajahi koleksi</h2></div>
+          <p class="muted">Kamera untuk setiap cara melihat dunia.</p>
+        </div>
+        <div class="catalog-controls">
+          <div class="category-tabs" role="group" aria-label="Filter kategori">
+            <button class="category-tab selected" data-category="Semua">Semua</button>
+            <button class="category-tab" data-category="Mirrorless">Mirrorless</button>
+            <button class="category-tab" data-category="DSLR">DSLR</button>
+            <button class="category-tab" data-category="Pocket">Pocket</button>
+          </div>
+          <label class="search-box">
+            <span aria-hidden="true">⌕</span>
+            <input id="search-input" type="search" placeholder="Cari kamera..." autocomplete="off">
+          </label>
+        </div>
+        <div id="product-grid" class="product-grid" aria-live="polite"></div>
+        <div id="compare-controls" class="compare-controls" aria-live="polite"></div>
+      </section>
+
+      <section class="trust-strip">
+        <div><span class="strip-number">01</span><span><b>Lihat dari segala sisi</b><small>Putar digital twin sebelum memilih.</small></span></div>
+        <div><span class="strip-number">02</span><span><b>Belajar lewat simulasi</b><small>Atur ISO, aperture, dan shutter.</small></span></div>
+        <div><span class="strip-number">03</span><span><b>Belanja tanpa cemas</b><small>Checkout dan pembayaran demo lokal.</small></span></div>
+      </section>
+    </section>
+
+    <section id="detail-view" class="page-view hidden">
+      <button class="back-link" data-action="back-catalog">← Kembali ke katalog</button>
+      <div id="product-detail"></div>
+    </section>
+
+    <section id="compare-view" class="page-view hidden">
+      <button class="back-link" data-action="back-catalog">← Kembali ke katalog</button>
+      <div id="compare-content"></div>
+    </section>
+
+    {% if user_role in ['owner', 'admin'] %}
+    <section id="admin-view" class="page-view hidden">
+      <div id="admin-content"></div>
+    </section>
+    {% endif %}
+
+    <section id="cart-view" class="page-view hidden">
+      <button class="back-link" data-action="back-catalog">← Lanjut belanja</button>
+      <div id="cart-content"></div>
+    </section>
+
+    <section id="checkout-view" class="page-view hidden">
+      <button class="back-link" data-action="cart">← Kembali ke keranjang</button>
+      <div id="checkout-content"></div>
+    </section>
+
+    <section id="payment-view" class="page-view hidden">
+      <button class="back-link" data-action="cart">← Kembali ke keranjang</button>
+      <div id="payment-content"></div>
+    </section>
+
+    <section id="confirmation-view" class="page-view hidden">
+      <div id="confirmation-content"></div>
+    </section>
+  </main>
+
+  <aside id="notification-panel" class="notification-panel hidden" aria-label="Notifikasi">
+    <div class="notification-heading"><div><p class="eyebrow">PEMBARUAN</p><h2>Notifikasi</h2></div><button data-action="close-notifications" aria-label="Tutup">×</button></div>
+    <div id="notification-list"></div>
+  </aside>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <footer>
+    <a class="brand footer-brand" href="#" data-view="catalog"><span class="brand-mark">C</span><span>canon<span>ian</span><small>CAMERA STORE</small></span></a>
+    <p>Demo tugas perkuliahan. Tidak berafiliasi dengan Canon dan tidak menggunakan merek atau aset resmi.</p>
+    <span>© 2026 Canonian Camera</span>
+  </footer>
+  </div>
+  {% endif %}
+</body>
+</html>
